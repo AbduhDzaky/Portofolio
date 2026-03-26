@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio Saya</title>
+    <!-- Tailwind CSS untuk Styling -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome untuk Ikon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: '#2563eb', // Warna biru kustom
+                        dark: '#0f172a',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Pengaturan dasar dan smooth scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        body {
+            background-color: #f8fafc;
+            color: #334155;
+        }
+
+        /* Menyembunyikan scrollbar bawaan untuk container horizontal tapi tetap bisa di-scroll */
+        .scroll-horizontal::-webkit-scrollbar {
+            height: 8px;
+        }
+        .scroll-horizontal::-webkit-scrollbar-track {
+            background: #f1f5f9; 
+            border-radius: 4px;
+        }
+        .scroll-horizontal::-webkit-scrollbar-thumb {
+            background: #cbd5e1; 
+            border-radius: 4px;
+        }
+        .scroll-horizontal::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8; 
+        }
+
+        /* Kelas animasi awal (sebelum discroll) */
+        .fade-in-section {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+            will-change: opacity, visibility;
+        }
+
+        /* Kelas animasi akhir (setelah discroll ke layar) */
+        .fade-in-section.is-visible {
+            opacity: 1;
+            transform: none;
+        }
+
+        /* Efek hover gambar */
+        .hover-zoom {
+            transition: transform 0.3s ease;
+        }
+        .hover-zoom:hover {
+            transform: scale(1.05);
+        }
+    </style>
+</head>
+<body class="antialiased font-sans">
+
+    <!-- Navigasi Sederhana -->
+    <nav class="fixed w-full bg-white/80 backdrop-blur-md shadow-sm z-50 transition-all duration-300">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <a href="#" class="text-xl font-bold text-dark tracking-tight">AbduhDzaky<span class="text-primary">.</span></a>
+                <div class="hidden md:flex space-x-8">
+                    <a href="#bio" class="text-gray-600 hover:text-primary transition font-medium">Bio</a>
+                    <a href="#proyek" class="text-gray-600 hover:text-primary transition font-medium">Proyek</a>
+                    <a href="#sertifikat" class="text-gray-600 hover:text-primary transition font-medium">Sertifikat</a>
+                    <a href="#kontak" class="text-gray-600 hover:text-primary transition font-medium">Kontak</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Header / Hero Section (Foto di tengah) -->
+    <section id="hero" class="pt-32 pb-16 md:pt-48 md:pb-24 flex flex-col items-center justify-center text-center px-4 fade-in-section">
+        <!-- Ganti src dengan URL foto Anda -->
+        <div class="relative w-40 h-40 md:w-52 md:h-52 mb-6 rounded-full p-1 border-4 border-white shadow-xl bg-gradient-to-tr from-primary to-blue-300">
+            <img src="img/profile_porto.jpeg" 
+                 alt="Foto Profil" 
+                 class="w-full h-full object-cover rounded-full bg-white">
+        </div>
+        <h1 class="text-4xl md:text-5xl font-bold text-dark mb-4">Halo, Saya <span class="text-primary">Dzaky</span></h1>
+        <p class="text-lg md:text-xl text-gray-500 max-w-2xl">
+            Mahasiswa Sistem Informasi yang tertarik tentang Artificial Intelligence dan Data Science.
+        </p>
+    </section>
+
+    <!-- Bio Section -->
+    <section id="bio" class="py-16 bg-white fade-in-section">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl font-bold text-dark mb-6">Tentang Saya</h2>
+            <div class="w-16 h-1 bg-primary mx-auto mb-8 rounded"></div>
+            <p class="text-gray-600 leading-relaxed text-lg mb-6 text-justify md:text-center">
+                Halo! Saya A. Muh. Abduh Dzaky, mahasiswa Sistem Informasi di Universitas Brawijaya yang memiliki ketertarikan besar pada bidang Artificial Intelligence dan Data Science. Saat ini, saya sedang fokus mempelajari pengembangan solusi machine learning. Selain sedang belajar pengembangan Machine Lerning, saya juga aktif sebagai Kepala Divisi Pengembangan Sumber Daya Manusia di Kelompok Riset Mahasiswa.
+            </p>
+            <div class="flex justify-center gap-4 flex-wrap">
+                <span class="px-4 py-2 bg-slate-100 rounded-full text-sm font-semibold text-slate-700">HTML5</span>
+                <span class="px-4 py-2 bg-slate-100 rounded-full text-sm font-semibold text-slate-700">CSS3</span>
+                <span class="px-4 py-2 bg-slate-100 rounded-full text-sm font-semibold text-slate-700">JavaScript</span>
+                <span class="px-4 py-2 bg-slate-100 rounded-full text-sm font-semibold text-slate-700">PHP</span>
+                <span class="px-4 py-2 bg-slate-100 rounded-full text-sm font-semibold text-slate-700">Tailwind CSS</span>
+                <span class="px-4 py-2 bg-slate-100 rounded-full text-sm font-semibold text-slate-700">Bootstrap</span>
+                <span class="px-4 py-2 bg-slate-100 rounded-full text-sm font-semibold text-slate-700">UI/UX Design</span>
+                <span class="px-4 py-2 bg-slate-100 rounded-full text-sm font-semibold text-slate-700">Python</span>
+                <span class="px-4 py-2 bg-slate-100 rounded-full text-sm font-semibold text-slate-700">Java</span>
+                <span class="px-4 py-2 bg-slate-100 rounded-full text-sm font-semibold text-slate-700">MySQL</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Proyek Section (Tersusun Horizontal) -->
+    <section id="proyek" class="py-20 fade-in-section">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-dark mb-2">Proyek Saya</h2>
+            <p class="text-gray-500 mb-8">Geser (scroll) ke kanan untuk melihat proyek lainnya.</p>
+            
+            <!-- Container Horizontal Scroll -->
+            <div class="flex gap-6 overflow-x-auto pb-8 snap-x snap-mandatory scroll-horizontal">
+                
+                <!-- Card Proyek 1 -->
+                <div class="min-w-[300px] md:min-w-[400px] bg-white rounded-2xl shadow-md overflow-hidden snap-center group">
+                    <div class="overflow-hidden h-48 md:h-56 relative">
+                        <img src="img/plenty.id (1).png" 
+                             alt="Proyek 1" 
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-dark mb-2">Plenty.id</h3>
+                        <p class="text-gray-600 text-sm mb-4">Sebuah aplikasi mobile untuk mengelola makanan atau product sisa dari supermarket untuk dijual kembali dengan harga yang lebih murah, untuk mengurangi pemborosan makanan. Project ini dibangun dengan UI/UX Design.</p>
+                        <!-- <a href="#" class="text-primary font-semibold text-sm hover:underline">Lihat Detail &rarr;</a> -->
+                    </div>
+                </div>
+
+                <!-- Card Proyek 2 -->
+                <div class="min-w-[300px] md:min-w-[400px] bg-white rounded-2xl shadow-md overflow-hidden snap-center group">
+                    <div class="overflow-hidden h-48 md:h-56 relative">
+                        <img src="img/RumahImpian (1).png" 
+                             alt="Proyek 2" 
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-dark mb-2">RumahImpian</h3>
+                        <p class="text-gray-600 text-sm mb-4">Sebuah proyek desain UI/UX untuk landing page platform pencarian properti yang bertujuan mempermudah pengguna dalam menemukan hunian idaman secara efisien dan menyenangkan. Fokus utama dari proyek ini adalah menghadirkan pengalaman navigasi yang intuitif dengan visual yang bersih dan modern.</p>
+                        <!-- <a href="#" class="text-primary font-semibold text-sm hover:underline">Lihat Detail &rarr;</a> -->
+                    </div>
+                </div>
+
+                <!-- Card Proyek 3 -->
+                <div class="min-w-[300px] md:min-w-[400px] bg-white rounded-2xl shadow-md overflow-hidden snap-center group">
+                    <div class="overflow-hidden h-48 md:h-56 relative">
+                        <img src="img/Kopken Mockup (1).png" 
+                             alt="Proyek 3" 
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-dark mb-2">Redesign Kopi Kenangan</h3>
+                        <p class="text-gray-600 text-sm mb-4">Proyek ini adalah sebuah eksplorasi desain (dummy project) yang bertujuan untuk melakukan pembaruan visual dan fungsional pada platform web Kopi Kenangan. Fokus utamanya adalah menciptakan antarmuka yang lebih modern, dinamis, dan user-centric, tanpa menghilangkan identitas branding Kopi Kenangan yang sudah melekat kuat di masyarakat.</p>
+                        <!-- <a href="#" class="text-primary font-semibold text-sm hover:underline">Lihat Detail &rarr;</a> -->
+                    </div>
+                </div>
+
+                <div class="min-w-[300px] md:min-w-[400px] bg-white rounded-2xl shadow-md overflow-hidden snap-center group">
+                    <div class="overflow-hidden h-48 md:h-56 relative">
+                        <img src="img/Mome. (1).png" 
+                             alt="Proyek 3" 
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-dark mb-2">Mome.</h3>
+                        <p class="text-gray-600 text-sm mb-4">Sebuah platform berbasis web yang dirancang untuk membantu mahasiswa mengelola ekosistem keuangan mereka dengan lebih cerdas. Berangkat dari keresahan mahasiswa tentang "uang yang tiba-tiba habis di akhir bulan", Mome. hadir sebagai asisten finansial pribadi untuk mencatat, merencanakan, dan mencapai target keuangan dalam satu dasbor yang intuitif.</p>
+                        <!-- <a href="#" class="text-primary font-semibold text-sm hover:underline">Lihat Detail &rarr;</a> -->
+                    </div>
+                </div>
+
+                <div class="min-w-[300px] md:min-w-[400px] bg-white rounded-2xl shadow-md overflow-hidden snap-center group">
+                    <div class="overflow-hidden h-48 md:h-56 relative">
+                        <img src="img/zentick.png" 
+                             alt="Proyek 3" 
+                             class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold text-dark mb-2">Zentick</h3>
+                        <p class="text-gray-600 text-sm mb-4">Sebuah platform berbasis web yang didedikasikan untuk menghadirkan ketenangan di tengah hiruk-pikuk aktivitas digital. Dengan filosofi bahwa "kesehatan mental berawal dari jeda yang teratur", ZenTick menggabungkan teknologi timer meditasi dengan konten edukatif untuk membantu pengguna mengatasi kecemasan dan membangun kebiasaan mindfulness.</p>
+                        <!-- <a href="#" class="text-primary font-semibold text-sm hover:underline">Lihat Detail &rarr;</a> -->
+                    </div>
+                </div>
+
+                <!-- Tambahkan proyek lain di sini jika ada -->
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Sertifikat Section (Tersusun Horizontal) -->
+    <section id="sertifikat" class="py-20 bg-white fade-in-section">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold text-dark mb-2">Sertifikat & Penghargaan</h2>
+            <p class="text-gray-500 mb-8">Beberapa pencapaian dan sertifikasi yang telah saya peroleh.</p>
+            
+            <!-- Container Horizontal Scroll -->
+            <div class="flex gap-6 overflow-x-auto pb-8 snap-x snap-mandatory scroll-horizontal items-center">
+                
+                <!-- Sertifikat 1 -->
+                <div class="min-w-[280px] md:min-w-[350px] bg-slate-50 p-4 rounded-xl shadow-sm border border-slate-100 snap-center">
+                    <img src="img/AlibabaAI.jpg" 
+                         alt="Sertifikat Web Dev" class="w-full h-auto rounded-lg shadow-sm hover-zoom cursor-pointer">
+                    <p class="text-center mt-3 font-semibold text-dark">Developer Generative AI</p>
+                    <p class="text-center text-xs text-gray-500">Alibaba Cloud - 2024</p>
+                </div>
+
+                <!-- Sertifikat 2 -->
+                <div class="min-w-[280px] md:min-w-[350px] bg-slate-50 p-4 rounded-xl shadow-sm border border-slate-100 snap-center">
+                    <img src="img/DatascienceBoot.jpg" 
+                         alt="Sertifikat UI/UX" class="w-full h-auto rounded-lg shadow-sm hover-zoom cursor-pointer">
+                    <p class="text-center mt-3 font-semibold text-dark">Data Science Bootcamp.</p>
+                    <p class="text-center text-xs text-gray-500">BCC - 2024</p>
+                </div>
+
+                <!-- Sertifikat 3 -->
+                <div class="min-w-[280px] md:min-w-[350px] bg-slate-50 p-4 rounded-xl shadow-sm border border-slate-100 snap-center">
+                    <img src="img/DasarAI.jpg" 
+                         alt="Sertifikat JS" class="w-full h-auto rounded-lg shadow-sm hover-zoom cursor-pointer">
+                    <p class="text-center mt-3 font-semibold text-dark">Dasar Artificial Intelligence</p>
+                    <p class="text-center text-xs text-gray-500">Dicoding - 2024</p>
+                </div>
+
+                <!-- Sertifikat 4 -->
+                <div class="min-w-[280px] md:min-w-[350px] bg-slate-50 p-4 rounded-xl shadow-sm border border-slate-100 snap-center">
+                    <img src="img/DSDICODING.jpg" 
+                         alt="Sertifikat JS" class="w-full h-auto rounded-lg shadow-sm hover-zoom cursor-pointer">
+                    <p class="text-center mt-3 font-semibold text-dark">Data Science Dicoding</p>
+                    <p class="text-center text-xs text-gray-500">Dicoding - 2024</p>
+                </div>
+
+                <!-- Sertifikat 5 -->
+                <div class="min-w-[280px] md:min-w-[350px] bg-slate-50 p-4 rounded-xl shadow-sm border border-slate-100 snap-center">
+                    <img src="img/SQLDICODING.jpg" 
+                         alt="Sertifikat JS" class="w-full h-auto rounded-lg shadow-sm hover-zoom cursor-pointer">
+                    <p class="text-center mt-3 font-semibold text-dark">SQL for Data Science</p>
+                    <p class="text-center text-xs text-gray-500">Dicoding - 2024</p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Kontak -->
+    <footer id="kontak" class="bg-dark text-white py-12 border-t-4 border-primary fade-in-section">
+        <div class="max-w-4xl mx-auto px-4 text-center">
+            <h2 class="text-2xl font-bold mb-6">Mari Bekerja Sama!</h2>
+            <p class="text-slate-400 mb-8">Saya selalu terbuka untuk mendiskusikan pekerjaan desain produk atau peluang kemitraan. Jangan ragu untuk menghubungi saya.</p>
+            
+            <div class="flex flex-col md:flex-row justify-center items-center gap-6 mb-10">
+                <!-- Tombol Email -->
+                <a href="mailto:abduhdzaky000@gmail.com" class="flex items-center gap-2 bg-primary hover:bg-blue-700 text-white px-6 py-3 rounded-full font-semibold transition-colors w-full md:w-auto justify-center">
+                    <i class="fa-solid fa-envelope"></i> abduhdzaky000@gmail.com
+                </a>
+                
+                <!-- Tombol WhatsApp -->
+                <a href="https://wa.me/6282158402425" target="_blank" class="flex items-center gap-2 bg-[#25D366] hover:bg-[#1ebe57] text-white px-6 py-3 rounded-full font-semibold transition-colors w-full md:w-auto justify-center">
+                    <i class="fa-brands fa-whatsapp"></i> +62 821-5840-2425
+                </a>
+            </div>
+
+            <!-- Social Media Icons -->
+            <div class="flex justify-center gap-6 mb-8">
+                <a href="https://www.linkedin.com/in/amuhabduhdzaky/" class="text-slate-400 hover:text-white transition-colors text-2xl" title="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="https://github.com/AbduhDzaky" class="text-slate-400 hover:text-white transition-colors text-2xl" title="GitHub"><i class="fa-brands fa-github"></i></a>
+                <a href="https://www.instagram.com/abduhdzaky?igsh=MW9vdW5sZ2lyOW45ag%3D%3D&utm_source=qr" class="text-slate-400 hover:text-white transition-colors text-2xl" title="Instagram"><i class="fa-brands fa-instagram"></i></a>
+            </div>
+
+            <div class="border-t border-slate-800 pt-8 mt-4 text-sm text-slate-500">
+                &copy; <span id="year"></span> A. Muh. Abduh Dzaky.
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript Interaktif -->
+    <script>
+        // 1. Set Tahun Dinamis di Footer
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // 2. Animasi Fade-In saat elemen di-scroll
+        // Kita menggunakan Intersection Observer API
+        document.addEventListener("DOMContentLoaded", function() {
+            const observerOptions = {
+                root: null, // menggunakan viewport browser sebagai area observasi
+                rootMargin: '0px',
+                threshold: 0.15 // Animasi ter-trigger saat 15% bagian elemen terlihat
+            };
+
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        // Tambahkan class 'is-visible' untuk memulai animasi CSS
+                        entry.target.classList.add('is-visible');
+                        // Berhenti memantau elemen ini setelah muncul agar tidak berulang kali animasi
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+
+            // Pantau semua elemen yang memiliki class 'fade-in-section'
+            const sections = document.querySelectorAll('.fade-in-section');
+            sections.forEach(section => {
+                observer.observe(section);
+            });
+        });
+    </script>
+</body>
+</html>
